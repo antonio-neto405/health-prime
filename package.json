@@ -1,0 +1,1 @@
+{"name":"health-prime","version":"1.0.0","description":"Sistema acadêmico de gestão de saúde","main":"src/server.js","scripts":{"start":"node src/server.js","dev":"node --watch src/server.js"},"dependencies":{"dotenv":"^16.4.5","express":"^4.21.1","mysql2":"^3.11.3"}}

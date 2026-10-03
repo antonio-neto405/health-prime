@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes | HealthPrime</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #070c0f;
+            color: #f5f7f8;
+            font-family: Arial, sans-serif;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* MENU LATERAL */
+        .sidebar {
+            width: 270px;
+            background: #090f12;
+            border-right: 1px solid #182126;
+            padding: 30px 24px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 50px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: #25d5ad;
+            color: #05100d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .logo h2 {
+            font-size: 20px;
+        }
+
+        .logo h2 span {
+            color: #25d5ad;
+        }
+
+        .logo p {
+            color: #64747c;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        nav a {
+            display: block;
+            text-decoration: none;
+            color: #75868e;
+            padding: 15px 16px;
+            border-radius: 11px;
+            margin-bottom: 9px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #10201f;
+            color: #25d5ad;
+        }
+
+        /* CONTEÚDO */
+        main {
+            margin-left: 270px;
+            width: calc(100% - 270px);
+            padding: 50px 60px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: #25d5ad;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 38px;
+        }
+
+        .subtitle {
+            color: #778991;
+            margin-top: 10px;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #25d5ad;
+            border: 1px solid #223138;
+            padding: 13px 18px;
+            border-radius: 10px;
+        }
+
+        /* RESUMO */
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #0b1216, #091014);
+            border: 1px solid #1b292f;
+            border-radius: 17px;
+            padding: 22px;
+        }
+
+        .card small {
+            color: #71838b;
+            font-weight: bold;
+        }
+
+        .card strong {
+            display: block;
+            color: #25d5ad;
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        /* TABELA */
+        .panel {
+            background: #0a1115;
+            border: 1px solid #1b292f;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+            border-bottom: 1px solid #172329;
+        }
+
+        .panel-head h2 {
+            font-size: 20px;
+        }
+
+        .search {
+            width: 320px;
+            background: #070c0f;
+            border: 1px solid #26353c;
+            color: white;
+            padding: 13px 16px;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .search:focus {
+            border-color: #25d5ad;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            color: #687b84;
+            font-size: 11px;
+            letter-spacing: 1px;
+            padding: 18px 22px;
+            background: #080e11;
+        }
+
+        td {
+            padding: 19px 22px;
+            border-top: 1px solid #142027;
+            color: #c8d0d4;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #0d171b;
+        }
+
+        .patient {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #102722;
+            color: #25d5ad;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .patient strong {
+            color: white;
+        }
+
+        .id {
+            color: #25d5ad;
+        }
+
+        .empty {
+            text-align: center;
+            color: #687b84;
+            padding: 45px;
+        }
+
+        @media(max-width:900px) {
+            .sidebar {
+                display: none;
+            }
+
+            main {
+                margin-left: 0;
+                width: 100%;
+                padding: 30px 20px;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                overflow-x: auto;
+            }
+
+            .search {
+                width: 200px;
+            }
+        }
+
+        /* MODAL EDITAR PACIENTE */
+
+        .modal-editar {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-editar.show {
+            display: flex;
+        }
+
+        .modal-editar-caixa {
+            position: relative;
+            width: 560px;
+            max-width: 90%;
+            padding: 32px;
+            background: #0d1519;
+            border: 1px solid #26343a;
+            border-radius: 20px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+        }
+
+        .modal-editar-caixa small {
+            color: #20d6ad;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .modal-editar-caixa h2 {
+            margin: 8px 0 26px;
+            color: #ffffff;
+            font-size: 28px;
+        }
+
+        .fechar-editar {
+            position: absolute;
+            top: 20px;
+            right: 22px;
+            border: none;
+            background: transparent;
+            color: #82939c;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        #formEditar label {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 18px;
+            color: #8798a1;
+            font-size: 13px;
+        }
+
+        #formEditar input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            background: #091115;
+            color: white;
+            border: 1px solid #26343a;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        #formEditar input:focus {
+            border-color: #20d6ad;
+        }
+
+        .edit-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .salvar-edicao {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+            background: #20d6ad;
+            color: #06110e;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .salvar-edicao:hover {
+            filter: brightness(1.08);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">H+</div>
+
+                <div>
+                    <h2>HEALTH<span>PRIME</span></h2>
+                    <p>Gestão inteligente</p>
+                </div>
+            </div>
+
+            <nav>
+                <a href="/">▦ Visão geral</a>
+                <a href="/pacientes.html" class="active">♟ Pacientes</a>
+                <a href="/">✚ Médicos</a>
+                <a href="/">◷ Consultas</a>
+                <a href="/">▤ Prontuários</a>
+            </nav>
+
+        </aside>
+
+        <main>
+
+            <div class="top">
+
+                <div>
+                    <div class="eyebrow">GESTÃO DE PACIENTES</div>
+                    <h1>Pacientes cadastrados</h1>
+                    <p class="subtitle">
+                        Consulte os pacientes registrados no HealthPrime.
+                    </p>
+                </div>
+
+                <a href="/" class="back">← Voltar ao painel</a>
+
+            </div>
+
+            <section class="summary">
+
+                <div class="card">
+                    <small>TOTAL DE PACIENTES</small>
+                    <strong id="total">--</strong>
+                </div>
+
+                <div class="card">
+                    <small>STATUS DO BANCO</small>
+                    <strong>ONLINE</strong>
+                </div>
+
+                <div class="card">
+                    <small>SISTEMA</small>
+                    <strong>HealthPrime</strong>
+                </div>
+
+            </section>
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <h2>Lista de pacientes</h2>
+
+                    <input id="search" class="search" type="text" placeholder="🔎 Buscar paciente...">
+                </div>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>PACIENTE</th>
+                            <th>CPF</th>
+                            <th>NASCIMENTO</th>
+                            <th>TELEFONE</th>
+                            <th>E-MAIL</th>
+                            <th>AÇÕES</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="patients">
+                        <tr>
+                            <td colspan="7" class="empty">
+                                Carregando pacientes...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        let pacientes = [];
+
+        function formatarData(data) {
+
+            if (!data) return "—";
+
+            const d = new Date(data);
+
+            return d.toLocaleDateString("pt-BR", {
+                timeZone: "UTC"
+            });
+        }
+
+        function mostrarPacientes(lista) {
+
+            const tabela = document.getElementById("patients");
+
+            if (!lista.length) {
+
+                tabela.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty">
+                        Nenhum paciente encontrado.
+                    </td>
+                </tr>
+            `;
+
+                return;
+            }
+
+            tabela.innerHTML = lista.map(p => {
+
+                const inicial = p.nome
+                    ? p.nome.charAt(0).toUpperCase()
+                    : "?";
+
+                return `
+                <tr>
+
+                    <td class="id">#${p.id}</td>
+
+                    <td>
+                        <div class="patient">
+                            <div class="avatar">${inicial}</div>
+                            <strong>${p.nome || "—"}</strong>
+                        </div>
+                    </td>
+
+                    <td>${p.cpf || "—"}</td>
+
+                    <td>${formatarData(p.data_nascimento)}</td>
+
+                    <td>${p.telefone || "—"}</td>
+
+                    <td>${p.email || "—"}</td>
+
+                    <td>
+                       <button onclick="editarPaciente(${p.id})">✏️ Editar</button>
+                       <button onclick="excluirPaciente(${p.id})">🗑️ Excluir</button>
+                    </td>
+                
+                
+                </tr>
+            `;
+
+            }).join("");
+        }
+
+        async function carregarPacientes() {
+
+            try {
+
+                const resposta = await fetch("/api/pacientes");
+
+                if (!resposta.ok) {
+                    throw new Error("Erro ao buscar pacientes");
+                }
+
+                pacientes = await resposta.json();
+
+                document.getElementById("total").textContent =
+                    pacientes.length;
+
+                mostrarPacientes(pacientes);
+
+            } catch (erro) {
+
+                document.getElementById("patients").innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty">
+                        Não foi possível carregar os pacientes.
+                    </td>
+                </tr>
+            `;
+
+            }
+        }
+
+        document
+            .getElementById("search")
+            .addEventListener("input", function () {
+
+                const termo = this.value
+                    .toLowerCase()
+                    .trim();
+
+                const resultado = pacientes.filter(p =>
+
+                    (p.nome || "")
+                        .toLowerCase()
+                        .includes(termo)
+
+                    ||
+
+                    (p.cpf || "")
+                        .toLowerCase()
+                        .includes(termo)
+
+                    ||
+
+                    (p.email || "")
+                        .toLowerCase()
+                        .includes(termo)
+
+                );
+
+                mostrarPacientes(resultado);
+
+            });
+
+        function editarPaciente(id) {
+            const paciente = pacientes.find(p => p.id === id);
+
+            if (!paciente) {
+                alert("Paciente não encontrado.");
+                return;
+            }
+
+            document.querySelector("#editId").value = paciente.id;
+            document.querySelector("#editNome").value = paciente.nome || "";
+            document.querySelector("#editCpf").value = paciente.cpf || "";
+            document.querySelector("#editTelefone").value = paciente.telefone || "";
+            document.querySelector("#editEmail").value = paciente.email || "";
+
+            if (paciente.data_nascimento) {
+                const data = new Date(paciente.data_nascimento);
+                document.querySelector("#editNascimento").value =
+                    data.toISOString().split("T")[0];
+            } else {
+                document.querySelector("#editNascimento").value = "";
+            }
+
+            document.querySelector("#modalEditar").classList.add("show");
+        }
+
+        function fecharEditar() {
+            document.querySelector("#modalEditar").classList.remove("show");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelector("#formEditar").addEventListener("submit", async function (e) {
+                e.preventDefault();
+
+                const id = document.querySelector("#editId").value;
+
+                const dados = {
+                    nome: document.querySelector("#editNome").value,
+                    cpf: document.querySelector("#editCpf").value,
+                    data_nascimento: document.querySelector("#editNascimento").value,
+                    telefone: document.querySelector("#editTelefone").value,
+                    email: document.querySelector("#editEmail").value
+                };
+
+                try {
+                    const resposta = await fetch(`/api/pacientes/${id}`, {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(dados)
+                    });
+
+                    const resultado = await resposta.json();
+
+                    if (!resposta.ok) {
+                        throw new Error(resultado.error || "Erro ao atualizar paciente.");
+                    }
+
+                    alert("Paciente atualizado com sucesso!");
+
+                    fecharEditar();
+                    await carregarPacientes();
+
+                } catch (erro) {
+                    alert("Não foi possível atualizar o paciente.\n\n" + erro.message);
+                }
+            });
+
+        });
+
+        async function excluirPaciente(id) {
+
+            const paciente = pacientes.find(p => p.id === id);
+
+            const confirmar = confirm(
+                `Tem certeza que deseja excluir ${paciente?.nome || "este paciente"}?`
+            );
+
+            if (!confirmar) {
+                return;
+            }
+
+            try {
+                const resposta = await fetch(`/api/pacientes/${id}`, {
+                    method: "DELETE"
+                });
+
+                const dados = await resposta.json();
+
+                if (!resposta.ok) {
+                    throw new Error(dados.error || "Erro ao excluir paciente.");
+                }
+
+                alert("Paciente excluído com sucesso!");
+
+                await carregarPacientes();
+
+            } catch (erro) {
+                alert("Não foi possível excluir o paciente.\n\n" + erro.message);
+            }
+        }
+
+        carregarPacientes();
+
+    </script>
+
+    <div id="modalEditar" class="modal-editar">
+        <div class="modal-editar-caixa">
+
+            <button class="fechar-editar" onclick="fecharEditar()">×</button>
+
+            <small>EDITAR CADASTRO</small>
+            <h2>Editar paciente</h2>
+
+            <form id="formEditar">
+
+                <input type="hidden" id="editId">
+
+                <label>
+                    Nome completo
+                    <input type="text" id="editNome" required>
+                </label>
+
+                <div class="edit-row">
+                    <label>
+                        CPF
+                        <input type="text" id="editCpf">
+                    </label>
+
+                    <label>
+                        Nascimento
+                        <input type="date" id="editNascimento">
+                    </label>
+                </div>
+
+                <div class="edit-row">
+                    <label>
+                        Telefone
+                        <input type="text" id="editTelefone">
+                    </label>
+
+                    <label>
+                        E-mail
+                        <input type="email" id="editEmail">
+                    </label>
+                </div>
+
+                <button type="submit" class="salvar-edicao">
+                    Salvar alterações
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

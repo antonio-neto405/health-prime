@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>HealthPrime</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brandmark">H+</span>
+            <div><b>HEALTH<span>PRIME</span></b><small>Gestão inteligente</small></div>
+        </div>
+        <nav><a class="active" href="#dashboard">▦ <span>Visão geral</span></a><a href="#pacientes">♙
+                <span>Pacientes</span></a><a href="#medicos">✚ <span>Médicos</span></a><a href="#consultas">◷
+                <span>Consultas</span></a><a href="#prontuarios">▤ <span>Prontuários</span></a></nav>
+        <div class="profile">
+            <div class="avatar">AN</div>
+            <div><b>Administrador</b><small>HealthPrime</small></div>
+        </div>
+    </aside>
+    <main>
+        <header>
+            <div><small>PAINEL ADMINISTRATIVO</small>
+                <h1>Olá, bem-vindo ao <span>HealthPrime.</span></h1>
+                <p>Controle clínico centralizado, rápido e organizado.</p>
+            </div>
+            <div class="header-actions"><button class="icon">⌕</button><button class="icon">♢</button><button
+                    class="primary" onclick="openPatient()">+ Novo paciente</button></div>
+        </header>
+        <section id="dashboard" class="stats">
+            <article>
+                <div class="stat-icon">♙</div>
+                <div><small>PACIENTES</small><strong id="pacientesCount">—</strong><em>Cadastros ativos</em></div>
+            </article>
+            <article>
+                <div class="stat-icon">✚</div>
+                <div><small>MÉDICOS</small><strong id="medicosCount">—</strong><em>Equipe clínica</em></div>
+            </article>
+            <article>
+                <div class="stat-icon">◷</div>
+                <div><small>CONSULTAS HOJE</small><strong id="consultasCount">—</strong><em>Agenda do dia</em></div>
+            </article>
+            <article class="accent-card">
+                <div><small>STATUS DO SISTEMA</small><strong>ONLINE</strong><em>Operação normal</em></div><i></i>
+            </article>
+        </section>
+        <section class="grid">
+            <article class="panel schedule">
+                <div class="panel-head">
+                    <div><small>AGENDA</small>
+                        <h2>Próximas consultas</h2>
+                    </div><button>Ver agenda →</button>
+                </div>
+                <div id="appointments" class="appointments">
+                    <div class="loading">Carregando agenda...</div>
+                </div>
+            </article>
+            <article class="panel quick">
+                <div class="panel-head">
+                    <div><small>ACESSO RÁPIDO</small>
+                        <h2>Atalhos</h2>
+                    </div>
+                </div><button onclick="openPatient()"><b>+</b><span><strong>Cadastrar paciente</strong><small>Novo
+                            prontuário de paciente</small></span><i>›</i></button><button><b>◷</b><span><strong>Agendar
+                            consulta</strong><small>Organize a agenda
+                            médica</small></span><i>›</i></button><button><b>✚</b><span><strong>Equipe
+                            médica</strong><small>Gerencie profissionais</small></span><i>›</i></button>
+            </article>
+        </section>
+        <section class="lower">
+            <article class="panel">
+                <div class="panel-head">
+                    <div><small>INDICADORES</small>
+                        <h2>Visão operacional</h2>
+                    </div>
+                </div>
+                <div class="bars">
+                    <div><span>Ocupação da agenda</span><b>78%</b><i><u style="width:78%"></u></i></div>
+                    <div><span>Consultas concluídas</span><b>64%</b><i><u style="width:64%"></u></i></div>
+                    <div><span>Cadastros atualizados</span><b>91%</b><i><u style="width:91%"></u></i></div>
+                </div>
+            </article>
+            <article class="panel security"><small>SEGURANÇA</small>
+                <h2>Dados protegidos</h2>
+                <p>Projeto demonstrativo com arquitetura preparada para controle de acesso e boas práticas de
+                    armazenamento.</p>
+                <div>✓ Banco MySQL <span>✓ Ambiente protegido</span></div>
+            </article>
+        </section>
+        <footer>HealthPrime © 2026 <span>•</span> Sistema acadêmico demonstrativo <b>v1.0</b></footer>
+    </main>
+    <div class="modal" id="patientModal">
+        <div class="modal-card"><button class="close" onclick="closePatient()">×</button><small>NOVO CADASTRO</small>
+            <h2>Adicionar paciente</h2>
+            <form id="patientForm"><label>Nome completo<input name="nome" required placeholder="Ex.: Ana Souza"></label>
+                <div class="form-row"><label>CPF<input name="cpf"
+                            placeholder="000.000.000-00"></label><label>Nascimento<input type="date"
+                            name="data_nascimento"></label></div>
+                <div class="form-row"><label>Telefone<input name="telefone"
+                            placeholder="(84) 99999-9999"></label><label>E-mail<input type="email" name="email"
+                            placeholder="email@exemplo.com"></label></div><button class="primary full">Salvar
+                    paciente</button>
+                <p id="formMsg"></p>
+            </form>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
