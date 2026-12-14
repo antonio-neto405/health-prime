@@ -13,9 +13,13 @@
         <div class="brand"><span class="brandmark">H+</span>
             <div><b>HEALTH<span>PRIME</span></b><small>Gestão inteligente</small></div>
         </div>
-        <nav><a class="active" href="#dashboard">▦ <span>Visão geral</span></a><a href="#pacientes">♙
-                <span>Pacientes</span></a><a href="#medicos">✚ <span>Médicos</span></a><a href="#consultas">◷
-                <span>Consultas</span></a><a href="#prontuarios">▤ <span>Prontuários</span></a></nav>
+        <nav id="sideNav">
+            <a class="active" href="index.html">▦ <span>Visão geral</span></a>
+            <a href="paciente.html">♙ <span>Pacientes</span></a>
+            <a href="medicos.html">✚ <span>Médicos</span></a>
+            <a href="consultas.html">◷ <span>Consultas</span></a>
+            <a href="prontuarios.html">▤ <span>Prontuários</span></a>
+        </nav>
         <div class="profile">
             <div class="avatar">AN</div>
             <div><b>Administrador</b><small>HealthPrime</small></div>
@@ -27,8 +31,11 @@
                 <h1>Olá, bem-vindo ao <span>HealthPrime.</span></h1>
                 <p>Controle clínico centralizado, rápido e organizado.</p>
             </div>
-            <div class="header-actions"><button class="icon">⌕</button><button class="icon">♢</button><button
-                    class="primary" onclick="openPatient()">+ Novo paciente</button></div>
+            <div class="header-actions">
+                <button type="button" class="icon" title="Buscar" onclick="focusSearch()">⌕</button>
+                <button type="button" class="icon" title="Alertas" onclick="showNotice('Nenhuma notificação pendente no momento.')">♢</button>
+                <button type="button" class="primary" onclick="openPatient()">+ Novo paciente</button>
+            </div>
         </header>
         <section id="dashboard" class="stats">
             <article>
@@ -47,12 +54,22 @@
                 <div><small>STATUS DO SISTEMA</small><strong>ONLINE</strong><em>Operação normal</em></div><i></i>
             </article>
         </section>
+        <section id="sectionNotice" class="panel" style="display:none; margin-bottom: 16px;">
+            <div class="panel-head">
+                <div>
+                    <small>AVISO DO MÓDULO</small>
+                    <h2 id="sectionNoticeTitle">Em desenvolvimento</h2>
+                </div>
+                <button type="button" onclick="hideNotice()">Fechar</button>
+            </div>
+            <p id="sectionNoticeText"></p>
+        </section>
         <section class="grid">
             <article class="panel schedule">
                 <div class="panel-head">
                     <div><small>AGENDA</small>
                         <h2>Próximas consultas</h2>
-                    </div><button>Ver agenda →</button>
+                    </div><button type="button" onclick="window.location.href='consultas.html'">Ver agenda →</button>
                 </div>
                 <div id="appointments" class="appointments">
                     <div class="loading">Carregando agenda...</div>
@@ -63,10 +80,13 @@
                     <div><small>ACESSO RÁPIDO</small>
                         <h2>Atalhos</h2>
                     </div>
-                </div><button onclick="openPatient()"><b>+</b><span><strong>Cadastrar paciente</strong><small>Novo
-                            prontuário de paciente</small></span><i>›</i></button><button><b>◷</b><span><strong>Agendar
+                </div>
+                <button type="button" onclick="openPatient()"><b>+</b><span><strong>Cadastrar paciente</strong><small>Novo
+                            prontuário de paciente</small></span><i>›</i></button>
+                <button type="button" onclick="window.location.href='consultas.html'"><b>◷</b><span><strong>Agendar
                             consulta</strong><small>Organize a agenda
-                            médica</small></span><i>›</i></button><button><b>✚</b><span><strong>Equipe
+                            médica</small></span><i>›</i></button>
+                <button type="button" onclick="window.location.href='medicos.html'"><b>✚</b><span><strong>Equipe
                             médica</strong><small>Gerencie profissionais</small></span><i>›</i></button>
             </article>
         </section>
@@ -93,7 +113,7 @@
         <footer>HealthPrime © 2026 <span>•</span> Sistema acadêmico demonstrativo <b>v1.0</b></footer>
     </main>
     <div class="modal" id="patientModal">
-        <div class="modal-card"><button class="close" onclick="closePatient()">×</button><small>NOVO CADASTRO</small>
+        <div class="modal-card"><button type="button" class="close" onclick="closePatient()">×</button><small>NOVO CADASTRO</small>
             <h2>Adicionar paciente</h2>
             <form id="patientForm"><label>Nome completo<input name="nome" required placeholder="Ex.: Ana Souza"></label>
                 <div class="form-row"><label>CPF<input name="cpf"
@@ -101,13 +121,34 @@
                             name="data_nascimento"></label></div>
                 <div class="form-row"><label>Telefone<input name="telefone"
                             placeholder="(84) 99999-9999"></label><label>E-mail<input type="email" name="email"
-                            placeholder="email@exemplo.com"></label></div><button class="primary full">Salvar
+                            placeholder="email@exemplo.com"></label></div><button type="submit" class="primary full">Salvar
                     paciente</button>
                 <p id="formMsg"></p>
             </form>
         </div>
     </div>
     <script src="js/app.js"></script>
+    <script>
+        function showNotice(message, title = 'Módulo em desenvolvimento') {
+            const box = document.getElementById('sectionNotice');
+            const titleEl = document.getElementById('sectionNoticeTitle');
+            const textEl = document.getElementById('sectionNoticeText');
+            if (!box || !titleEl || !textEl) return;
+            titleEl.textContent = title;
+            textEl.textContent = message;
+            box.style.display = 'block';
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function hideNotice() {
+            const box = document.getElementById('sectionNotice');
+            if (box) box.style.display = 'none';
+        }
+
+        function focusSearch() {
+            showNotice('A busca rápida ainda não está conectada a um campo de filtro.', 'Busca');
+        }
+    </script>
 </body>
 
 </html>

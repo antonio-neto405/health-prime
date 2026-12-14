@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Prontuários • HealthPrime</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="brand"><span class="brandmark">H+</span>
+            <div><b>HEALTH<span>PRIME</span></b><small>Gestão inteligente</small></div>
+        </div>
+        <nav>
+            <a href="index.html">▦ <span>Visão geral</span></a>
+            <a href="paciente.html">♙ <span>Pacientes</span></a>
+            <a href="medicos.html">✚ <span>Médicos</span></a>
+            <a href="consultas.html">◷ <span>Consultas</span></a>
+            <a class="active" href="prontuarios.html">▤ <span>Prontuários</span></a>
+        </nav>
+        <div class="profile">
+            <div class="avatar">AN</div>
+            <div><b>Administrador</b><small>HealthPrime</small></div>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <small>REGISTRO CLÍNICO</small>
+                <h1>Prontuários <span>Eletrônicos.</span></h1>
+                <p>Histórico médico, diagnósticos, prescrições e evoluções dos pacientes.</p>
+            </div>
+            <div class="header-actions">
+                <button type="button" class="primary" onclick="openProntuarioModal()">+ Novo registro</button>
+            </div>
+        </header>
+
+        <section class="stats">
+            <article>
+                <div class="stat-icon">▤</div>
+                <div><small>PRONTUÁRIOS</small><strong id="totalProntuarios">3</strong><em>Registros ativos</em></div>
+            </article>
+            <article>
+                <div class="stat-icon">♙</div>
+                <div><small>PACIENTES ATENDIDOS</small><strong>3</strong><em>Com histórico clínico</em></div>
+            </article>
+            <article>
+                <div class="stat-icon">✚</div>
+                <div><small>ATUALIZAÇÕES</small><strong>Hoje</strong><em>Última evolução</em></div>
+            </article>
+            <article class="accent-card">
+                <div><small>SIGILO MÉDICO</small><strong>ATIVO</strong><em>Dados protegidos</em></div><i></i>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <div>
+                    <small>HISTÓRICO</small>
+                    <h2>Evoluções clínicas recentes</h2>
+                </div>
+                <input id="buscaProntuario" type="search" placeholder="Filtrar por paciente..."
+                    oninput="filtrarProntuarios(this.value)"
+                    style="padding:8px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.05); color:#fff;">
+            </div>
+
+            <div id="listaProntuarios"></div>
+        </section>
+
+        <footer>HealthPrime © 2026 <span>•</span> Módulo de Prontuários <b>v1.0</b></footer>
+    </main>
+
+    <div class="modal" id="prontuarioModal">
+        <div class="modal-card">
+            <button type="button" class="close" onclick="closeProntuarioModal()">×</button>
+            <small>EVOLUÇÃO CLÍNICA</small>
+            <h2>Novo registro no prontuário</h2>
+            <form id="prontuarioForm">
+                <label>Paciente
+                    <input name="paciente" required placeholder="Ex.: Ana Souza">
+                </label>
+                <div class="form-row">
+                    <label>Médico responsável
+                        <input name="medico" required placeholder="Ex.: Dr. Carlos Lima">
+                    </label>
+                    <label>Diagnóstico / CID
+                        <input name="diagnostico" required placeholder="Ex.: Hipertensão controlada">
+                    </label>
+                </div>
+                <label>Observações e prescrição
+                    <input name="observacoes" required placeholder="Ex.: Manter medicação e retorno em 30 dias">
+                </label>
+                <button type="submit" class="primary full">Salvar prontuário</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const prontuariosIniciais = [
+            {
+                paciente: 'Ana Souza',
+                medico: 'Dr. Carlos Lima',
+                data: '14/12/2026',
+                diagnostico: 'Avaliação cardiológica de rotina',
+                observacoes: 'Pressão arterial estável (120/80 mmHg). Exames laboratoriais dentro da normalidade.'
+            },
+            {
+                paciente: 'Marcos Oliveira',
+                medico: 'Dra. Juliana Rocha',
+                data: '12/12/2026',
+                diagnostico: 'Quadro viral leve',
+                observacoes: 'Orientado repouso, hidratação e sintomáticos por 3 dias.'
+            },
+            {
+                paciente: 'Beatriz Santos',
+                medico: 'Dr. Rafael Mendes',
+                data: '10/12/2026',
+                diagnostico: 'Lombalgia mecânica',
+                observacoes: 'Encaminhada para fisioterapia motora e reavaliação em 15 dias.'
+            }
+        ];
+
+        function renderProntuarios(lista = prontuariosIniciais) {
+            const container = document.getElementById('listaProntuarios');
+            if (!lista.length) {
+                container.innerHTML = '<div class="loading">Nenhum prontuário encontrado para esse filtro.</div>';
+                return;
+            }
+            container.innerHTML = lista.map((item) => `
+                <article style="padding:16px; border:1px solid rgba(255,255,255,0.08); border-radius:12px; margin-bottom:12px; background:rgba(255,255,255,0.02);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <strong style="font-size:16px;">${item.paciente}</strong>
+                        <span style="font-size:12px; color:#2ee59d;">${item.data} • ${item.medico}</span>
+                    </div>
+                    <div style="font-size:13px; font-weight:600; margin-bottom:6px;">Diagnóstico: ${item.diagnostico}</div>
+                    <p style="font-size:13px; opacity:0.8; margin:0;">${item.observacoes}</p>
+                </article>
+            `).join('');
+        }
+
+        function filtrarProntuarios(termo) {
+            const q = termo.trim().toLowerCase();
+            const filtrados = prontuariosIniciais.filter((p) =>
+                p.paciente.toLowerCase().includes(q) || p.diagnostico.toLowerCase().includes(q)
+            );
+            renderProntuarios(filtrados);
+        }
+
+        function openProntuarioModal() {
+            document.getElementById('prontuarioModal').style.display = 'flex';
+        }
+
+        function closeProntuarioModal() {
+            document.getElementById('prontuarioModal').style.display = 'none';
+        }
+
+        document.getElementById('prontuarioForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            prontuariosIniciais.unshift({
+                paciente: fd.get('paciente'),
+                medico: fd.get('medico'),
+                data: new Date().toLocaleDateString('pt-BR'),
+                diagnostico: fd.get('diagnostico'),
+                observacoes: fd.get('observacoes')
+            });
+            document.getElementById('totalProntuarios').textContent = prontuariosIniciais.length;
+            renderProntuarios();
+            e.target.reset();
+            closeProntuarioModal();
+        });
+
+        renderProntuarios();
+    </script>
+</body>
+
+</html>
